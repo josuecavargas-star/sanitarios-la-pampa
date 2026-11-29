@@ -1,4 +1,4 @@
-# Guía para Agentes de IA — Sanitarios La Pampa
+﻿# Guía para Agentes de IA — Sanitarios La Pampa
 
 ## Objetivo del Proyecto
 
@@ -127,3 +127,26 @@ El proyecto vivía en `C:\Users\josue\Desktop\netlify\sanitarios-la-pampa` como 
 | **Facebook** | https://www.facebook.com/sanitarioslapampa |
 | **Instagram** | https://www.instagram.com/sanitarios.la.pampa |
 | **Linktree** | https://linktr.ee/sanitarioslapampa |
+## Prevención de Errores Comunes
+
+### Codificación de archivos (UTF-8)
+- **Problema**: PowerShell (`Get-Content`/`Set-Content`) usa cp1252 por defecto, causando doble codificación de caracteres (ñ, tildes, etc.).
+- **Solución**: Siempre usar Python con `encoding="utf-8"` para leer y escribir archivos. En PowerShell, usar `-Encoding UTF8` y `-Raw`.
+- **Verificación**: Después de editar, abrir el archivo en el navegador o con `python -c "open(...).read()"` y confirmar que los caracteres especiales se ven bien.
+- **Nunca**: Usar `Set-Content` sin `-Encoding` o `Out-File` sin `-Encoding UTF8`.
+
+### Despliegue
+- **Auto-deploy**: Cada push a `main` dispara un deploy en Cloudflare. Si no se despliega, verificar que GitHub esté conectado en Cloudflare Dashboard.
+- **Forzar redeploy**: Hacer un commit vacío (`git commit --allow-empty -m "trigger redeploy"`) y push.
+- **Verificar en vivo**: Usar `curl` o Python con User-Agent para verificar que los cambios están en producción.
+
+### SEO
+- Siempre incluir: title descriptivo, meta description, canonical URL, Open Graph, Twitter Card, meta robots, theme-color.
+- Agregar JSON-LD Schema.org (LocalBusiness) para rich snippets.
+- Crear robots.txt y sitemap.xml.
+- Verificar que los caracteres especiales (ñ, tildes) no se dañen al editar.
+
+### Commits
+- Mensajes en español, descriptivos y en lenguaje natural.
+- Un commit por cambio lógico.
+- Nunca hacer push sin instrucción explícita del usuario.
